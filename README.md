@@ -5,7 +5,7 @@ Galvenā repozitorija
 
 ## Autors un variants
 - **Autors: Kristers Kiziks 11.i**
-- **Izvēlētais variants: tkinter**
+- **Izvēlētais variants: rich**
 
 ## Plānotie uzlabojumi
 - TODO: pievieno savas 2–3 plānotās funkcijas.
