@@ -53,15 +53,29 @@ while True:
         paradit()
     elif x == "2":
         n = input("nosaukums: ").capitalize()
+
+        #   Tips
         t = input("Tips (Filma / Spēle): ").capitalize()
         while True:
             if t == "Filma" or t == "Spēle":
                 break
             console.print("[red]Lūdzu ieraksti 'Filma' vai 'Spēle'![/red]")
             t = input("Tips (Filma / Spēle): ").capitalize()
-
-
-        z = input("zanrs: ").capitalize()
+        # Izvēlas atbilstošo žanru
+        if t == "Filma":
+            atļautie_zanri = filmu_zanri
+        else:
+            atļautie_zanri = spelu_zanri
+        # Žanrs
+        console.print(f"[cyan]Pieejamie žanri ({t.lower()}m):[/cyan] {', '.join(atļautie_zanri)}")
+        while True:
+            z_ievade = input("Žanrs: ").strip().lower()
+            atrastais_zanrs = next((item for item in atļautie_zanri if item.lower() == z_ievade), None)
+            
+            if atrastais_zanrs:
+                z = atrastais_zanrs
+                break
+            console.print("[red]Šāds žanrs nav sarakstā! Izvēlies kādu no augstāk minētajiem.[/red]")
         v = int(input("vertejums: "))
         s = input("statuss: ").capitalize()
         katalogs.append({"nosaukums": n, "tips": t, "zanrs": z, "vertejums": v, "statuss": s})
