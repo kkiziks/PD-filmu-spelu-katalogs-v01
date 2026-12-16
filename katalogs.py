@@ -47,7 +47,7 @@ def paradit():
 console.print(Panel("FILMU UN SPĒĻU KATALOGS v0.1", style="bold cyan"))
 
 while True:
-    print("1 - viss, 2 - jauns, 3 - beigt")
+    print("\n1 - Viss katalogs, 2 - Jauns ieraksts, 3 - Rediģēt, 4 - Dzēst, 5 - Beigt")
     x = input("Ko gribi darīt? ")
 
     if x == "1":
@@ -101,4 +101,76 @@ while True:
 
         
     elif x == "3":
+        paradit()
+        if not katalogs:
+            console.print("[yellow]Katalogs ir tukšs![/yellow]")
+            continue
+        try:
+            indekss = int(input("Ievadi ieraksta Nr., kuru vēlies rediģēt: ")) - 1
+            if 0 <= indekss < len(katalogs):
+                item = katalogs[indekss]
+                console.print(f"[cyan]Rediģē ierakstu: {item['nosaukums']} ({item['tips']})[/cyan]")
+                console.print("[dim]Padoms: Ja nevēlies mainīt kādu lauku, vienkārši nospied Enter.[/dim]")
+                
+                # Nosaukums
+                jauns_n = input(f"Nosaukums [{item['nosaukums']}]: ").strip()
+                if jauns_n:
+                    item['nosaukums'] = jauns_n.capitalize()
+                
+                # Tips
+                while True:
+                    jauns_t = input(f"Tips (Filma / Spēle) [{item['tips']}]: ").strip().capitalize()
+                    if not jauns_t:
+                        jauns_t = item['tips']
+                        break
+                    if jauns_t == "Filma" or jauns_t == "Spēle":
+                        break
+                    console.print("[red]Lūdzu ieraksti 'Filma' vai 'Spēle'![/red]")
+                item['tips'] = jauns_t
+                
+                # Žanrs
+                atļautie_zanri = filmu_zanri if item['tips'] == "Filma" else spelu_zanri
+                console.print(f"Pieejamie žanri: {', '.join(atļautie_zanri)}")
+                while True:
+                    jauns_z = input(f"Žanrs [{item['zanrs']}]: ").strip()
+                    if not jauns_z:
+                        break
+                    atrastais = next((i for i in atļautie_zanri if i.lower() == jauns_z.lower()), None)
+                    if atrastais:
+                        item['zanrs'] = atrastais
+                        break
+                    console.print("[red]Šāds žanrs nav sarakstā![/red]")
+                    
+                # Vērtējums
+                while True:
+                    jauns_v = input(f"Vērtējums (0-10) [{item['vertejums']}]: ").strip()
+                    if not jauns_v:
+                        break
+                    try:
+                        v_sk = int(jauns_v)
+                        if 0 <= v_sk <= 10:
+                            item['vertejums'] = v_sk
+                            break
+                        console.print("[red]Jābūt robežās no 0 līdz 10![/red]")
+                    except ValueError:
+                        console.print("[red]Lūdzu, ievadi veselu skaitli![/red]")
+                        
+                # Statuss
+                while True:
+                    jauns_s = input(f"Statuss (Pabeigts / Plānots) [{item['statuss']}]: ").strip().capitalize()
+                    if not jauns_s:
+                        break
+                    if jauns_s == "Pabeigts" or jauns_s == "Plānots":
+                        item['statuss'] = jauns_s
+                        break
+                    console.print("[red]Jābūt 'Pabeigts' vai 'Plānots'![/red]")
+                    
+                console.print("[green]Ieraksts veiksmīgi atjaunināts![/green]")
+            else:
+                console.print("[red]Šāds numurs neeksistē![/red]")
+        except ValueError:
+            console.print("[red]Lūdzu, ievadi derīgu skaitli![/red]")
+
+
+    elif x=="5":
         break
