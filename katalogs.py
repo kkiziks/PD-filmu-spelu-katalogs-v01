@@ -31,6 +31,7 @@ spelu_zanri = [
 
 def paradit():
     tabula = Table(title="Katalogs")
+    tabula.add_column("Nr.", justify="center")
     tabula.add_column("Nosaukums")
     tabula.add_column("Tips")
     tabula.add_column("Žanrs")
@@ -38,8 +39,8 @@ def paradit():
     tabula.add_column("Statuss")
 
     # Nepilnīga tabula (trūkst Nr., žanrs, statuss un krāsas)
-    for i in katalogs:
-        tabula.add_row(i["nosaukums"], i["tips"], i["zanrs"], str(i["vertejums"]), i["statuss"])
+    for idx, i in enumerate(katalogs, start=1):
+        tabula.add_row(str(idx), i["nosaukums"], i["tips"], i["zanrs"], str(i["vertejums"]), i["statuss"])
 
     console.print(tabula)
 
@@ -86,10 +87,18 @@ while True:
                 console.print("[red]Vērtējumam jābūt robežās no 0 līdz 10![/red]")
             except ValueError:
                 console.print("[red]Lūdzu, ievadi veselu skaitli![/red]")
+        # Statuss
+        while True:
+            s = input("Statuss (Pabeigts / Plānots): ").capitalize()
+            if s == "Pabeigts" or s == "Plānots":
+                break
+            console.print("[red]Lūdzu ieraksti 'Pabeigts' vai 'Plānots'![/red]")
 
-        s = input("statuss: ").capitalize()
 
+        
         katalogs.append({"nosaukums": n, "tips": t, "zanrs": z, "vertejums": v, "statuss": s})
-        console.print("[green]ok[/green]")
+        console.print("[green]Ieraksts veiksmīgi pievienots![/green]")
+
+        
     elif x == "3":
         break
