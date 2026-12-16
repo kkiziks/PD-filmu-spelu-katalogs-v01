@@ -44,6 +44,23 @@ def paradit():
 
     console.print(tabula)
 
+
+
+def iegut_tipu(teksts="Tips (Filma / Spēle): "):
+    while True:
+        t = input(teksts).capitalize()
+        if t in ["Filma", "Spēle"]:
+            return t
+        console.print("[red]Lūdzu ieraksti 'Filma' vai 'Spēle'![/red]")
+
+def iegut_statusu(teksts="Statuss (Pabeigts / Plānots): "):
+    while True:
+        s = input(teksts).capitalize()
+        if s in ["Pabeigts", "Plānots"]:
+            return s
+        console.print("[red]Lūdzu ieraksti 'Pabeigts' vai 'Plānots'![/red]")
+
+
 console.print(Panel("FILMU UN SPĒĻU KATALOGS v0.1", style="bold cyan"))
 
 while True:
@@ -52,21 +69,18 @@ while True:
 
     if x == "1":
         paradit()
+
     elif x == "2":
+
+        # Nosaukums
         n = input("nosaukums: ").capitalize()
 
         #   Tips
-        t = input("Tips (Filma / Spēle): ").capitalize()
-        while True:
-            if t == "Filma" or t == "Spēle":
-                break
-            console.print("[red]Lūdzu ieraksti 'Filma' vai 'Spēle'![/red]")
-            t = input("Tips (Filma / Spēle): ").capitalize()
+        t = iegut_tipu()
+        
         # Izvēlas atbilstošo žanru
-        if t == "Filma":
-            atļautie_zanri = filmu_zanri
-        else:
-            atļautie_zanri = spelu_zanri
+        atļautie_zanri = filmu_zanri if t == "Filma" else spelu_zanri
+
         # Žanrs
         console.print(f"[cyan]Pieejamie žanri ({t.lower()}m):[/cyan] {', '.join(atļautie_zanri)}")
         while True:
@@ -87,12 +101,9 @@ while True:
                 console.print("[red]Vērtējumam jābūt robežās no 0 līdz 10![/red]")
             except ValueError:
                 console.print("[red]Lūdzu, ievadi veselu skaitli![/red]")
+                
         # Statuss
-        while True:
-            s = input("Statuss (Pabeigts / Plānots): ").capitalize()
-            if s == "Pabeigts" or s == "Plānots":
-                break
-            console.print("[red]Lūdzu ieraksti 'Pabeigts' vai 'Plānots'![/red]")
+        s = iegut_statusu()
 
 
         
