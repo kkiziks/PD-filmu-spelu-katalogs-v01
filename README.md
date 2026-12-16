@@ -8,7 +8,10 @@ Galvenā repozitorija
 - **Izvēlētais variants: rich**
 
 ## Plānotie uzlabojumi
-- TODO: pievieno savas 2–3 plānotās funkcijas.
+- TODO: 1.pievieno savas 2–3 plānotās funkcijas.
+        2.uzlabot ievadi.
+        3.papildināt katalogu ar žanru un statusu.
+        4.rādīt sarakstu ar pieejamajiem žanriem.
 
 ## Kā palaist?
 TODO: pievieno īsu lietotāja ceļvedi.

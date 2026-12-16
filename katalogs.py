@@ -3,7 +3,7 @@ from rich.console import Console
 from rich.table import Table
 from rich.panel import Panel
 
-console = Console()
+console = Console(width=120)
 
 katalogs = [
     {"nosaukums": "Interstellar", "tips": "Filma", "zanrs": "Sci-Fi", "vertejums": 9, "statuss": "Pabeigts"},
@@ -16,11 +16,13 @@ def paradit():
     tabula = Table(title="Katalogs")
     tabula.add_column("Nosaukums")
     tabula.add_column("Tips")
+    tabula.add_column("Žanrs")
     tabula.add_column("Vērtējums")
+    tabula.add_column("Statuss")
 
     # Nepilnīga tabula (trūkst Nr., žanrs, statuss un krāsas)
     for i in katalogs:
-        tabula.add_row(i["nosaukums"], i["tips"], str(i["vertejums"]))
+        tabula.add_row(i["nosaukums"], i["tips"], i["zanrs"], str(i["vertejums"]), i["statuss"])
 
     console.print(tabula)
 
@@ -33,11 +35,18 @@ while True:
     if x == "1":
         paradit()
     elif x == "2":
-        n = input("nosaukums: ")
-        t = input("tips: ")
-        z = input("zanrs: ")
+        n = input("nosaukums: ").capitalize()
+        t = input("Tips (Filma / Spēle): ").capitalize()
+        while True:
+            if t == "Filma" or t == "Spēle":
+                break
+            console.print("[red]Lūdzu ieraksti 'Filma' vai 'Spēle'![/red]")
+            t = input("Tips (Filma / Spēle): ").capitalize()
+
+
+        z = input("zanrs: ").capitalize()
         v = int(input("vertejums: "))
-        s = input("statuss: ")
+        s = input("statuss: ").capitalize()
         katalogs.append({"nosaukums": n, "tips": t, "zanrs": z, "vertejums": v, "statuss": s})
         console.print("[green]ok[/green]")
     elif x == "3":
