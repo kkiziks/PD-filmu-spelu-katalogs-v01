@@ -2,6 +2,7 @@
 from rich.console import Console
 from rich.table import Table
 from rich.panel import Panel
+from rich import box
 
 console = Console(width=120)
 
@@ -30,13 +31,22 @@ spelu_zanri = [
 
 
 def paradit():
-    tabula = Table(title="Katalogs")
-    tabula.add_column("Nr.", justify="center")
-    tabula.add_column("Nosaukums")
-    tabula.add_column("Tips")
-    tabula.add_column("Žanrs")
-    tabula.add_column("Vērtējums")
-    tabula.add_column("Statuss")
+
+    tabula = Table(
+        title="🎬 FILMU UN SPĒĻU KATALOGS 🎮",
+        title_style="bold yellow",
+        box=box.ROUNDED,
+        header_style="bold cyan",
+        border_style="bright_blue",
+        show_lines=True
+    )
+
+    tabula.add_column("Nr.", justify="center", style="dim", width=4)
+    tabula.add_column("Nosaukums", style="bold white", width=25)
+    tabula.add_column("Tips", justify="center", width=12)
+    tabula.add_column("Žanrs", style="italic", width=15)
+    tabula.add_column("Vērtējums", justify="center", width=12)
+    tabula.add_column("Statuss", justify="center", width=15)
 
     # Nepilnīga tabula (trūkst Nr., žanrs, statuss un krāsas)
     for idx, i in enumerate(katalogs, start=1):
