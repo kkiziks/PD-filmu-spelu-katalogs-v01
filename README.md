@@ -12,6 +12,7 @@ Galvenā repozitorija
         2.uzlabot ievadi.
         3.papildināt katalogu ar žanru un statusu.
         4.rādīt sarakstu ar pieejamajiem žanriem.
+        5.ierobežots vērtējuma uzrakstīšanu no 0 līdz 10
 
 ## Kā palaist?
 TODO: pievieno īsu lietotāja ceļvedi.

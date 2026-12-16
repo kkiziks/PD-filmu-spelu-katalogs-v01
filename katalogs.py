@@ -76,8 +76,19 @@ while True:
                 z = atrastais_zanrs
                 break
             console.print("[red]Šāds žanrs nav sarakstā! Izvēlies kādu no augstāk minētajiem.[/red]")
-        v = int(input("vertejums: "))
+
+        # Vērtējums
+        while True:
+            try:
+                v = int(input("Vērtējums (0-10): "))
+                if 0 <= v <= 10:
+                    break
+                console.print("[red]Vērtējumam jābūt robežās no 0 līdz 10![/red]")
+            except ValueError:
+                console.print("[red]Lūdzu, ievadi veselu skaitli![/red]")
+
         s = input("statuss: ").capitalize()
+
         katalogs.append({"nosaukums": n, "tips": t, "zanrs": z, "vertejums": v, "statuss": s})
         console.print("[green]ok[/green]")
     elif x == "3":
