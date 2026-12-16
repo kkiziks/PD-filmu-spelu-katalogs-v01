@@ -12,6 +12,23 @@ katalogs = [
     {"nosaukums": "Minecraft", "tips": "Spēle", "zanrs": "Sandbox", "vertejums": 8, "statuss": "Pabeigts"}
 ]
 
+# Atsevišķi žanru saraksti filmām un spēlēm
+filmu_zanri = [
+    "Action", "Adventure", "Animation", "Biography", "Comedy",
+    "Crime", "Documentary", "Drama", "Family", "Fantasy",
+    "Historical", "Horror", "Musical", "Mystery", "Romance",
+    "Sci-Fi", "Thriller", "War", "Western"
+]
+
+spelu_zanri = [
+    "Action", "Adventure", "Battle Royale", "Fighting", "Horror",
+    "Indie", "MOBA", "Open World", "Platformer", "Puzzle",
+    "Racing", "Rhythm", "Roguelike", "RPG", "Sandbox",
+    "Sci-Fi", "Shooter", "Simulation", "Sports", "Stealth",
+    "Strategy", "Survival", "Visual Novel"
+]
+
+
 def paradit():
     tabula = Table(title="Katalogs")
     tabula.add_column("Nosaukums")
