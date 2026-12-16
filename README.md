@@ -18,10 +18,21 @@ Galvenā repozitorija
         8.uzlabot tabulas izskatu.
 
 ## Kā palaist?
-TODO: pievieno īsu lietotāja ceļvedi.
+
+Lai palaistu šo programmu uz sava datora, izpildi šos soļus:
+
+1. **Instalē Python:** Pārliecinies, ka datorā ir uzinstalēts Python 3.
+2. **Lejupielādē kodu:** Šajā GitHub lapā nospied zaļo pogu **`<> Code`** un izvēlies **`Download ZIP`**. Izvelc lejupielādēto mapi uz sava datora.
+3. **Atver termināli**
+4. **Uzinstalē nepieciešamo bibliotēku:** Terminālī iekopē šo komandu un nospied "Enter":
+   pip install rich
+
 
 ## MI rīku izmantošana
-TODO: norādi, kam izmantoji MI rīkus projekta gaitā.
+MI tika izmantots, lai kodu padarītu lasāmāku, palīdzētu strukturēt ievades pārbaudes ciklus
 
 ## Licence
-Nav norādīta.
+Izvēlējos MIT licenci, jo tā ir vienkārša, brīva un atļauj citiem brīvi izmantot, kopēt un uzlabot šo kodu, vienlaikus saglabājot atsauci uz sākotnējo autoru.
+
+## Datu drošība
+Programma darbojas tikai lokāli lietotāja datorā, neievāc nekādus personas datus un nesūta informāciju uz ārējiem serveriem. Visi ievadītie dati glabājas tikai ierīces operatīvajā atmiņā.
