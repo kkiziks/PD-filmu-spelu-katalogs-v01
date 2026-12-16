@@ -48,9 +48,39 @@ def paradit():
     tabula.add_column("Vērtējums", justify="center", width=12)
     tabula.add_column("Statuss", justify="center", width=15)
 
-    # Nepilnīga tabula (trūkst Nr., žanrs, statuss un krāsas)
+    # Tabula
     for idx, i in enumerate(katalogs, start=1):
-        tabula.add_row(str(idx), i["nosaukums"], i["tips"], i["zanrs"], str(i["vertejums"]), i["statuss"])
+        # Tipa krāsojums un ikonas
+        if i["tips"] == "Filma":
+            tips_format = "[cyan]🎬 Filma[/cyan]"
+        else:
+            tips_format = "[magenta]🎮 Spēle[/magenta]"
+
+        # Statusa krāsojums un ikonas
+        if i["statuss"] == "Pabeigts":
+            statuss_format = "[green]✔ Pabeigts[/green]"
+        else:
+            statuss_format = "[yellow]⏳ Plānots[/yellow]"
+
+        # Vērtējuma formatējums ar krāsām un zvaigznītēm
+        v = i["vertejums"]
+        if v == 0:
+            vert_format = "[dim]–[/dim]"
+        elif v >= 8:
+            vert_format = f"[bold green]{v}/10 ⭐[/bold green]"
+        elif v >= 5:
+            vert_format = f"[yellow]{v}/10 ⭐[/yellow]"
+        else:
+            vert_format = f"[red]{v}/10 ⭐[/red]"
+
+        tabula.add_row(
+            str(idx), 
+            i["nosaukums"], 
+            tips_format, 
+            i["zanrs"], 
+            vert_format, 
+            statuss_format
+        )
 
     console.print(tabula)
 
@@ -71,7 +101,7 @@ def iegut_statusu(teksts="Statuss (Pabeigts / Plānots): "):
         console.print("[red]Lūdzu ieraksti 'Pabeigts' vai 'Plānots'![/red]")
 
 
-console.print(Panel("FILMU UN SPĒĻU KATALOGS v0.1", style="bold cyan"))
+console.print(Panel("FILMU UN SPĒĻU KATALOGS v1.0", style="bold cyan"))
 
 while True:
     print("\n1 - Viss katalogs, 2 - Jauns ieraksts, 3 - Rediģēt, 4 - Dzēst, 5 - Beigt")
