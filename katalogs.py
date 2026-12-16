@@ -172,5 +172,21 @@ while True:
             console.print("[red]Lūdzu, ievadi derīgu skaitli![/red]")
 
 
+    elif x == "4":
+        paradit()
+        if not katalogs:
+            console.print("[yellow]Katalogs ir tukšs![/yellow]")
+            continue
+        try:
+            indekss = int(input("Ievadi ieraksta Nr., kuru vēlies dzēst: ")) - 1
+            if 0 <= indekss < len(katalogs):
+                dzestais = katalogs.pop(indekss)
+                console.print(f"[green]Ieraksts '{dzestais['nosaukums']}' veiksmīgi dzēsts![/green]")
+            else:
+                console.print("[red]Šāds numurs neeksistē![/red]")
+        except ValueError:
+            console.print("[red]Lūdzu, ievadi derīgu skaitli![/red]")
+
+
     elif x=="5":
         break
